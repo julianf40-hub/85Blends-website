@@ -67,9 +67,9 @@ assert legal_text(before)==legal_text(after),("terms.html","legal text changed")
 privacy=(BASE/"privacy.html").read_text()
 deletion=(BASE/"data-deletion.html").read_text()
 support=(BASE/"support.html").read_text()
-for required in ('Last updated: October 20, 2026', 'id="policy-13"', 'Supabase', 'Android', 'iCloud', '/data-deletion.html'):
+for required in ('Last updated: December 3, 2026', 'id="policy-13"', 'Supabase', 'Android', 'iCloud', '/data-deletion.html', 'RevenueCat', 'even if you never buy anything', 'Refer &amp; Earn', 'Purchase records ID'):
     assert required in privacy, ("privacy disclosure missing", required)
-for required in ("Request data deletion", "85Blends Data Deletion Request", "support@85blends.app", "Android", "iPhone", "no universal automatic 90-day", 'id="request"', 'id="scope"'):
+for required in ("Request data deletion", "85Blends Data Deletion Request", "support@85blends.app", "Android", "iPhone", "no universal automatic 90-day", 'id="request"', 'id="scope"', 'id="purchases"', 'Purchase records ID', 'even if you never make a purchase', 'does <strong>not</strong> cancel an active subscription'):
     assert required in deletion, ("data-deletion page missing", required)
 assert '/data-deletion.html' in support, "Support must link to data deletion"
 android=(BASE/"android.html").read_text()
