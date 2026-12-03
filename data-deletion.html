@@ -83,13 +83,14 @@
 <main id="main-content" class="wrap reading-page">
   <div class="eyebrow">85Blends privacy &amp; support</div>
   <h1>Request data deletion</h1>
-  <p class="intro">This page explains how to remove information from the 85Blends iOS or Android app and how to request deletion of community reports stored on our servers. No 85Blends account is required.</p>
-  <p class="updated">Last updated: October 20, 2026</p>
+  <p class="intro">This page explains how to remove information from the 85Blends iOS or Android app and how to request deletion of community reports and purchase records stored by our service providers. No 85Blends account is required.</p>
+  <p class="updated">Last updated: December 3, 2026</p>
   <div class="notice"><strong>Request deletion:</strong> Email <a href="mailto:support@85blends.app?subject=85Blends%20Data%20Deletion%20Request">support@85blends.app</a> with the subject <strong>85Blends Data Deletion Request</strong>. You do not need to sign in or pay a fee to submit a request.</div>
   <nav class="toc" aria-label="Contents">
     <h2>On this page</h2>
     <ol>
       <li><a href="#request">Request deletion of community reports</a></li>
+      <li><a href="#purchases">Request deletion of purchase and subscription records</a></li>
       <li><a href="#local">Remove local iOS or Android data</a></li>
       <li><a href="#scope">Data we delete, data we may retain</a></li>
       <li><a href="#processing">How requests are reviewed</a></li>
@@ -107,6 +108,21 @@
     </ol>
     <p>Do not send your password, payment card information, government ID, or precise live location. If more details are required to confirm the matching report, we will ask through the support conversation. Anonymous reports may not always be attributable to a person from an email address alone.</p>
 
+    <h2 id="purchases">Request deletion of purchase and subscription records</h2>
+    <p>85Blends uses RevenueCat to keep purchase and subscription records. On iOS, and on Android starting with version 0.1.2, RevenueCat creates a random, anonymous identifier for each app installation. 85Blends has no accounts, so this identifier is how we find your record. To request deletion, email <a href="mailto:support@85blends.app?subject=85Blends%20Data%20Deletion%20Request">support@85blends.app</a> and include:</p>
+    <ol>
+      <li>Whether you use <strong>85Blends for iPhone (iOS)</strong> or <strong>85Blends for Android</strong>.</li>
+      <li><strong>Android (version 0.1.2 and later):</strong> your <strong>Purchase records ID</strong>. Open <strong>More → Preferences → Purchase records ID</strong>, tap <strong>Copy ID</strong>, and paste it into your email.</li>
+      <li>If you bought a plan: the <strong>order ID</strong> from your Apple receipt email, or the <strong>order number</strong> from your Google Play receipt (it starts with “GPA.”). We can use these to search for your record if you no longer have the ID.</li>
+    </ol>
+    <p><strong>You do not need to have bought anything.</strong> A record is created the first time the app starts, even if you never make a purchase. That record holds the anonymous identifier, basic app and device details (such as app version, platform, and store country), and when the app was first and last opened. If you bought a plan, it also holds the purchase history.</p>
+    <p><strong>If you uninstalled the app or cleared its storage before copying the ID:</strong> the identifier was stored only on that device. A reinstall creates a new one, unless Android restores the app from a backup. We cannot work out the old identifier from your email address, your device, or a new installation.</p>
+    <ul>
+      <li><strong>If you made a purchase:</strong> send the store order ID or order number. We will use it to search for the matching record and delete it.</li>
+      <li><strong>If you never made a purchase:</strong> the old record holds no name, email, payment details, or location, and nothing links it to you, so we usually cannot find it. Tell us roughly when you used the app and we will try, but we may not be able to find it.</li>
+    </ul>
+    <p>Deleting a RevenueCat record does <strong>not</strong> cancel an active subscription. You can only manage a subscription in the store where you bought it, so cancel it in your Apple ID subscription settings or in Google Play first. Apple and Google keep their own purchase records under their own policies.</p>
+
     <h2 id="local">Remove local iOS or Android data</h2>
     <p><strong>Android:</strong> Where the app provides record-level deletion, use it to remove individual records. To erase the app's local data on your device, open <strong>Android Settings → Apps → 85Blends → Storage → Clear storage / Clear data</strong> (labels differ by device). This removes on-device Garage profiles, fuel logs, and settings, but does not remove Supabase community submissions. If Android backup is enabled, a backup copy may exist with your backup provider.</p>
     <p><strong>iPhone / iOS:</strong> Use available controls in Garage, Fuel Log, and other sections to delete individual information. Deleting the 85Blends app removes its local app data, but <strong>may not delete iCloud/CloudKit copies</strong> associated with your Apple ID. You may need to manage the app's stored iCloud data in Apple settings or email us for guidance on eligible app records. Removing the app never automatically removes Supabase community reports.</p>
@@ -115,6 +131,7 @@
     <h2 id="scope">What gets deleted and what may remain</h2>
     <ul>
       <li><strong>Eligible community reports:</strong> After we can match and verify the requested report, we can remove the corresponding price/ethanol submission and associated installation identifier in those records, subject to justified retention exceptions.</li>
+      <li><strong>Purchase and subscription records:</strong> Once we find your record, we ask RevenueCat to delete the customer record linked to that anonymous identifier. Where the law or store rules require us to keep transaction records, we keep only what is required. Apple and Google purchase records are controlled by those stores.</li>
       <li><strong>Station catalogue and other contributions:</strong> Public station listings from the AFDC provider, station details submitted by other users, and unrelated community reports do not belong to a single requester and may remain.</li>
       <li><strong>Local app records:</strong> Vehicle profiles, fuel logs, and preferences stored on your device can be erased locally. Cloud or system backups may need separate deletion through the provider's controls.</li>
       <li><strong>Support and operational records:</strong> Emails used to handle your request, limited server/security logs, and records legally required may be retained as needed for support, compliance, fraud prevention, or service security.</li>
