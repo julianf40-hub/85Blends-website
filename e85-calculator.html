@@ -44,7 +44,7 @@
 <a href="/whats-new.html">What's New</a>
 <a href="/about.html">About</a>
 <a href="/support.html">Support</a>
-<a class="button" href="https://apps.apple.com/us/app/85blends/id6762037468" target="_blank" rel="noopener noreferrer">App Store ↗</a>
+<a class="button" href="https://apps.apple.com/us/app/85blends/id6762037468" target="_blank" rel="noopener noreferrer">App Store<svg class="outlink" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
 </nav>
 <button id="menu-toggle" class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-navigation"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Menu</button>
 </div>
@@ -62,7 +62,7 @@
 <a href="/data-deletion.html">Delete data</a>
 <a href="/terms.html">Terms</a>
 </div>
-<a class="button" href="https://apps.apple.com/us/app/85blends/id6762037468" target="_blank" rel="noopener noreferrer">Download on the App Store ↗</a>
+<a class="button" href="https://apps.apple.com/us/app/85blends/id6762037468" target="_blank" rel="noopener noreferrer">Download on the App Store<svg class="outlink" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
 </div>
 </nav>
 </header>
@@ -108,12 +108,15 @@
 <label for="targetE">Target ethanol (%)<input id="targetE" name="targetE" type="number" value="60" min="0" max="100" step="1" inputmode="decimal" required>
 </label>
 <div class="presets" aria-label="Target blend presets">
+<button type="button" data-target="20" aria-pressed="false">E20</button>
 <button type="button" data-target="30" aria-pressed="false">E30</button>
+<button type="button" data-target="40" aria-pressed="false">E40</button>
 <button type="button" data-target="50" aria-pressed="false">E50</button>
 <button type="button" data-target="60" aria-pressed="true">E60</button>
 <button type="button" data-target="70" aria-pressed="false">E70</button>
 <button type="button" data-target="85" aria-pressed="false">E85</button>
 </div>
+<p class="small" id="reachable"></p>
 </fieldset>
 <fieldset><legend>3. Check the pump fuel</legend>
 <div class="field-grid">
@@ -124,7 +127,7 @@
 </div>
 <p class="small" style="margin-top:12px">Use measured percentages where available. The E85 label does not guarantee 85% ethanol.</p>
 </fieldset>
-<button class="button" type="submit">Calculate blend →</button>
+<div class="calc-actions"><button class="button" type="submit">Calculate blend →</button><button class="button secondary" type="reset">Reset</button></div>
 </div>
 </form>
 <section id="blend-result" class="calc-result" tabindex="-1" aria-live="polite" aria-atomic="true" aria-label="Blend result">
@@ -165,7 +168,7 @@
 <div class="section-heading">
 <h2>Want a partial-fill plan?</h2>
 <p>The iPhone app adds At The Pump partial-fill guidance, saved vehicle defaults, stations, fuel logs, and more.</p>
-<a class="button" href="https://apps.apple.com/us/app/85blends/id6762037468" target="_blank" rel="noopener noreferrer">Open 85Blends on the App Store ↗</a>
+<a class="button" href="https://apps.apple.com/us/app/85blends/id6762037468" target="_blank" rel="noopener noreferrer">Open 85Blends on the App Store<svg class="outlink" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
 </div>
 <a href="/#blend-calculator">Compare blend and gasoline driving costs →</a>
 </div>
@@ -212,7 +215,7 @@
 <a href="mailto:support@85blends.app">Email us</a>
 </li>
 <li>
-<a href="https://www.instagram.com/85blendsapp/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+<a href="https://www.instagram.com/85blendsapp/" target="_blank" rel="noopener noreferrer">Instagram<svg class="outlink" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
 </li>
 </ul>
 </div>
