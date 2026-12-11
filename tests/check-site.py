@@ -104,7 +104,15 @@ print("PASS: Shared header/footer match on all pages; FAQ structured data matche
 import importlib.util
 spec=importlib.util.spec_from_file_location("setbeta",BASE/"scripts"/"set-beta-state.py"); sb=importlib.util.module_from_spec(spec); spec.loader.exec_module(sb)
 beta=(BASE/"beta.html").read_text()
-assert sb.current_state(beta)=="closed" and sb.current_state(android)=="closed", "committed default must be CLOSED"
+import os
+EXPECT=os.environ.get("BETA_EXPECT_STATE","closed")  # an authorized OPEN deployment runs: BETA_EXPECT_STATE=open python3 tests/check-site.py
+assert EXPECT in ("open","closed")
+assert sb.current_state(beta)==EXPECT and sb.current_state(android)==EXPECT, f"committed state must be {EXPECT.upper()} (default CLOSED)"
+assert not sb.check_state(beta,EXPECT) and not sb.check_state(android,EXPECT),"on-disk state inconsistent"
+if EXPECT=="open": assert not sb.check_open_urls(beta),"OPEN requires exact approved enrollment URLs"
+# Both states are always validated from normalized renders, so OPEN deployment loses no checks.
+beta_disk,android_disk=beta,android
+beta=sb.apply_state(beta_disk,"closed"); android=sb.apply_state(android_disk,"closed")
 VOID={"br","img","meta","link","input","hr"}
 class Visible(HTMLParser):
     """Collects hrefs and text that are not inside a [hidden] element/noscript."""
@@ -141,7 +149,7 @@ for needle in ("coming soon","Follow @85blendsapp","not yet open"): assert needl
 for needle in ("Join the Beta Group","Join on Google Play","same Google account","Open in Chrome","not eligible","Android 10","United States","Complimentary Pro"): assert needle in text_o,("open copy",needle)
 assert "Join the Beta Group" not in text_c and "Join on Google Play" not in text_c
 assert "official Android screenshots" not in beta.lower() and "screenshots will be added" not in beta.lower()
-assert re.search(r'90[- ]day|\b\d+ days',beta+android) is None, "no Pro duration may be promised"
+assert re.search(r'90[- ]day|\b\d+ days|15–30',beta+android) is None, "no Pro duration may be promised"
 assert 'rel="canonical" href="https://85blends.app/beta"' in beta and 'og:url" content="https://85blends.app/beta"' in beta
 for url in ("https://apps.apple.com/us/app/85blends/id6762037468","https://www.instagram.com/85blendsapp/","/privacy.html","/support.html"): assert url in beta, ("beta link missing",url)
 assert 'href="/privacy.html">Privacy &amp; data handling' in android and "/support.html" in android, "android privacy/support access"
@@ -152,4 +160,4 @@ assert "Join our closed beta through the enrollment page." not in " ".join(" ".j
 # Any screenshot actually referenced must exist and carry alt text (checked generically above); no iOS art may be used for Android.
 for ref in re.findall(r'src="([^"]+)"',beta+android):
     assert not re.search(r'(calculator|stations|pump|garage|fuel-log|reminders)-(screen|hero)',ref),("iOS imagery on Android page",ref)
-print("PASS: /beta and Android page validated in CLOSED (committed) and OPEN (rendered) states; closed exposes no enrollment links.")
+print(f"PASS: /beta and Android page validated in CLOSED and OPEN states (committed: {EXPECT.upper()}); closed exposes no enrollment links.")

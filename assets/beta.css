@@ -29,3 +29,12 @@
 .trouble summary::-webkit-details-marker{display:none}
 .trouble summary::after{content:"+";font-size:22px;color:var(--blue)}
 .trouble[open] summary::after{content:"–"}
+@media(max-width:700px){
+.beta-hero.hero.center{padding-block:22px 26px}
+.beta-icon{width:56px;height:56px;margin-bottom:10px}
+.beta-hero .eyebrow{margin-bottom:6px}
+.beta-hero h1{margin-bottom:10px}
+.beta-hero .lead{margin-bottom:12px;font-size:17px;line-height:1.5}
+.beta-same,.iab-tip{margin-top:10px;padding:10px 14px}
+}
+@media(max-width:700px){.beta-steps.section{padding-block:28px 40px}}
