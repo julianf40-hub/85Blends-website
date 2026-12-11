@@ -37,7 +37,7 @@ for file in sorted(BASE.glob("*.html")):
     assert len(doc.ids)==len(set(doc.ids)), (file.name,"duplicate id")
     assert "main-content" in doc.ids
     assert "mobile-navigation" in doc.ids
-assert len(pages)==10
+assert len(pages)==11
 assert all(shell==shells[0] for shell in shells), "Shared header/footer drift"
 for name,doc in pages.items():
     for ref in doc.refs:
@@ -46,6 +46,7 @@ for name,doc in pages.items():
         path=unquote(url.path)
         target=BASE/(path.lstrip("/") or name) if path else BASE/name
         if path=="/": target=BASE/"index.html"
+        if not target.exists() and target.with_suffix(".html").exists(): target=target.with_suffix(".html")  # extensionless Pages URL
         assert target.exists(), (name,"missing local target",ref)
         if url.fragment and target.suffix==".html":
             assert url.fragment in pages[target.name].ids,(name,"missing fragment",ref)
@@ -95,6 +96,13 @@ for schema in pages["index.html"].json_scripts:
         text=Text(); text.feed(match.group(1))
         assert " ".join("".join(text.text).split())==entry['acceptedAnswer']['text'],("FAQ schema drift",entry['name'])
 
-print("PASS: 10 pages, single h1, unique IDs, local files/anchors, image alt, valid structured data.")
+print("PASS: 11 pages, single h1, unique IDs, local files/anchors, image alt, valid structured data.")
 print("PASS: Terms text preserved; privacy/data-deletion content and support link validated.")
 print("PASS: Shared header/footer match on all pages; FAQ structured data matches visible answers.")
+
+beta=(BASE/"beta.html").read_text()
+assert 'data-beta="closed"' in beta, "beta must ship CLOSED"
+for url in ("https://groups.google.com/g/85blends-android-beta","https://play.google.com/apps/testing/com.eightyfiveblends.android","https://apps.apple.com/us/app/85blends/id6762037468"):
+    assert url in beta, ("beta link missing",url)
+assert "href=\"/beta\"" in android
+print("PASS: /beta ships closed with correct links.")
