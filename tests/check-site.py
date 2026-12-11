@@ -74,9 +74,9 @@ for required in ("Request data deletion", "85Blends Data Deletion Request", "sup
     assert required in deletion, ("data-deletion page missing", required)
 assert '/data-deletion.html' in support, "Support must link to data deletion"
 android=(BASE/"android.html").read_text()
-assert "not available on Google Play yet" in android, "Android page must state its release status"
+assert "not publicly available on Google Play yet" in android, "Android page must state its release status"
 assert "Android · in active development" in android
-assert "no Google Play download link" in android
+assert "no Google Play download link" not in android, "confusing wording"
 assert "https://www.instagram.com/85blendsapp/" in android
 for file in ("index.html","features.html","about.html","whats-new.html"):
     source=(BASE/file).read_text()
@@ -100,9 +100,56 @@ print("PASS: 11 pages, single h1, unique IDs, local files/anchors, image alt, va
 print("PASS: Terms text preserved; privacy/data-deletion content and support link validated.")
 print("PASS: Shared header/footer match on all pages; FAQ structured data matches visible answers.")
 
+# ---- /beta enrollment: both states validated without weakening either ----
+import importlib.util
+spec=importlib.util.spec_from_file_location("setbeta",BASE/"scripts"/"set-beta-state.py"); sb=importlib.util.module_from_spec(spec); spec.loader.exec_module(sb)
 beta=(BASE/"beta.html").read_text()
-assert 'data-beta="closed"' in beta, "beta must ship CLOSED"
-for url in ("https://groups.google.com/g/85blends-android-beta","https://play.google.com/apps/testing/com.eightyfiveblends.android","https://apps.apple.com/us/app/85blends/id6762037468"):
-    assert url in beta, ("beta link missing",url)
-assert "href=\"/beta\"" in android
-print("PASS: /beta ships closed with correct links.")
+assert sb.current_state(beta)=="closed" and sb.current_state(android)=="closed", "committed default must be CLOSED"
+VOID={"br","img","meta","link","input","hr"}
+class Visible(HTMLParser):
+    """Collects hrefs and text that are not inside a [hidden] element/noscript."""
+    def __init__(self): super().__init__(); self.stack=[]; self.hrefs=[]; self.text=[]; self.h1=0
+    def handle_starttag(self,tag,attrs):
+        if tag in VOID: return
+        a=dict(attrs); self.stack.append(("hidden" in a) or tag in ("noscript","script","style"))
+        if not any(self.stack):
+            if tag=="a" and a.get("href"): self.hrefs.append(a["href"])
+            if tag=="h1": self.h1+=1
+    def handle_endtag(self,tag):
+        if tag not in VOID and self.stack: self.stack.pop()
+    def handle_data(self,d):
+        if not any(self.stack): self.text.append(d)
+def visible(html):
+    v=Visible(); v.feed(html); return v
+ENROLL=(sb.GROUP_URL,sb.PLAY_URL)
+for name,html in (("beta.html",beta),("android.html",android)):
+    assert not sb.check_state(html,"closed"),(name,sb.check_state(html,"closed"))
+    # CLOSED: nothing actionable for enrollment is visible, and the open-only copy is hidden.
+    v=visible(html)
+    assert not any(h in ENROLL or "groups.google.com" in h or "play.google.com" in h for h in v.hrefs),(name,"enrollment link visible while CLOSED")
+    opened=sb.apply_state(html,"open")
+    assert not sb.check_state(opened,"open"),(name,"open state inconsistent")
+    assert sb.apply_state(opened,"closed")==html,(name,"state switch is not reversible")
+    vo=visible(opened); assert vo.h1==1 or name=="android.html",(name,"visible h1 count",vo.h1)
+    d=Page(); d.feed(opened); assert d.h1==1 and len(d.ids)==len(set(d.ids)),(name,"open state structure")
+beta_open=sb.apply_state(beta,"open"); vo=visible(beta_open); vc=visible(beta)
+assert not sb.check_open_urls(beta_open) and not sb.check_open_urls(beta)
+assert all(u in vo.hrefs for u in ENROLL),"OPEN must show both enrollment buttons"
+assert vo.hrefs.count(sb.GROUP_URL)==1 and vo.hrefs.count(sb.PLAY_URL)==1
+text_c=" ".join(" ".join(vc.text).split()); text_o=" ".join(" ".join(vo.text).split())
+for needle in ("coming soon","Follow @85blendsapp","not yet open"): assert needle.lower() in text_c.lower(),("closed copy",needle)
+for needle in ("Join the Beta Group","Join on Google Play","same Google account","Open in Chrome","not eligible","Android 10","United States","Complimentary Pro"): assert needle in text_o,("open copy",needle)
+assert "Join the Beta Group" not in text_c and "Join on Google Play" not in text_c
+assert "official Android screenshots" not in beta.lower() and "screenshots will be added" not in beta.lower()
+assert re.search(r'90[- ]day|\b\d+ days',beta+android) is None, "no Pro duration may be promised"
+assert 'rel="canonical" href="https://85blends.app/beta"' in beta and 'og:url" content="https://85blends.app/beta"' in beta
+for url in ("https://apps.apple.com/us/app/85blends/id6762037468","https://www.instagram.com/85blendsapp/","/privacy.html","/support.html"): assert url in beta, ("beta link missing",url)
+assert 'href="/privacy.html">Privacy &amp; data handling' in android and "/support.html" in android, "android privacy/support access"
+ao=visible(sb.apply_state(android,"open")); ac=visible(android)
+assert "Private beta testing is underway. External enrollment is not yet open." in " ".join(" ".join(ac.text).split())
+assert "Join our closed beta through the enrollment page." in " ".join(" ".join(ao.text).split())
+assert "Join our closed beta through the enrollment page." not in " ".join(" ".join(ac.text).split())
+# Any screenshot actually referenced must exist and carry alt text (checked generically above); no iOS art may be used for Android.
+for ref in re.findall(r'src="([^"]+)"',beta+android):
+    assert not re.search(r'(calculator|stations|pump|garage|fuel-log|reminders)-(screen|hero)',ref),("iOS imagery on Android page",ref)
+print("PASS: /beta and Android page validated in CLOSED (committed) and OPEN (rendered) states; closed exposes no enrollment links.")

@@ -88,22 +88,23 @@
 <div class="wrap">
 <img class="beta-icon" src="/assets/app-icon-small.webp" alt="85Blends app icon" width="72" height="72">
 <div class="eyebrow">Android closed beta</div>
+<h1><span data-state="closed">Android beta: coming soon.</span><span data-state="open" hidden>Join the 85Blends Android beta.</span></h1>
 
-<h1><span class="beta-closed">Android beta: coming soon.</span><span class="beta-open">Join the 85Blends Android beta.</span></h1>
-<div class="beta-closed">
-<p class="lead">We’re getting 85Blends ready for Android testers. Enrollment isn’t open yet.</p>
+<div data-state="closed">
+<p class="lead">Private beta testing is underway. External enrollment is not yet open.</p>
 <div class="actions"><a class="button gold" href="https://www.instagram.com/85blendsapp/" target="_blank" rel="noopener noreferrer">Follow @85blendsapp for the launch announcement<svg class="outlink" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a></div>
-<p class="small">Bookmark this page — it will become the sign-up page when the beta opens. Already on iPhone? Get 85Blends on the <a href="https://apps.apple.com/us/app/85blends/id6762037468" target="_blank" rel="noopener noreferrer">App Store</a>.</p>
+<p class="small">Bookmark this page — it becomes the sign-up page when the beta opens. Already on iPhone? Get 85Blends on the <a href="https://apps.apple.com/us/app/85blends/id6762037468" target="_blank" rel="noopener noreferrer">App Store</a>.</p>
 </div>
 
-<div class="beta-open">
+<div data-state="open" hidden>
 <p class="lead">Two quick steps. Complimentary Pro while you test — no payment, no automatic subscription.</p>
-<p class="beta-same"><strong>Use the same Google account for both steps.</strong> Google Play only lets you in if it matches the account you used for the group.</p>
+<p class="beta-same"><strong>Use the same Google account for both steps.</strong></p>
+<p class="iab-tip" role="note"><strong>Opened this in Instagram?</strong> Tap <strong>⋯</strong> → <strong>Open in Chrome</strong> first. Google sign-in can fail inside Instagram.</p>
 </div>
 </div>
 </section>
 
-<section class="section beta-steps beta-open" aria-labelledby="steps-title">
+<section class="section beta-steps" data-state="open" aria-labelledby="steps-title" hidden>
 <div class="wrap">
 <h2 id="steps-title" class="sr-only">Enrollment steps</h2>
 <ol class="steps">
@@ -116,13 +117,19 @@
 <li class="card step">
 <span class="step-num" aria-hidden="true">2</span>
 <h3>Join on Google Play</h3>
-<p>After you’ve joined the group, opt in to the test, then install 85Blends from Google Play. Group access can take a few minutes to apply.</p>
+<p>Once you’re in the group, opt in to the test, then install 85Blends from Google Play. Use the same Google account as Step 1.</p>
 <a class="button gold" href="https://play.google.com/apps/testing/com.eightyfiveblends.android" target="_blank" rel="noopener noreferrer">Join on Google Play<svg class="outlink" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
 </li>
 </ol>
-<div class="notice-box" role="note">
-<strong>Opened this from Instagram?</strong> Google sign-in can fail inside Instagram’s built-in browser. Tap the <strong>⋯</strong> menu and choose <strong>Open in Chrome</strong> (or copy <code>85blends.app/beta</code> into Chrome), then start at Step 1.
-</div>
+<details class="trouble">
+<summary>Google Play says you’re not eligible?</summary>
+<ul>
+<li>Confirm you’ve joined the Beta Group (Step 1) and that your membership is approved.</li>
+<li>Make sure the Google account on your phone and in Chrome is the <strong>same</strong> one you used for the group.</li>
+<li>Wait 15–30 minutes. Group membership changes can take time to reach Google Play, then try Step 2 again.</li>
+</ul>
+<p class="small">Still stuck? Email <a href="mailto:support@85blends.app?subject=85Blends%20Android%20Beta%20Access">support@85blends.app</a>.</p>
+</details>
 </div>
 </section>
 
@@ -153,14 +160,15 @@
 <li><strong>Price &amp; ethanol reports</strong> — share what you see, no account needed.</li>
 <li><strong>Garage &amp; fuel log</strong> — vehicle defaults and fill-up history on your device.</li>
 </ul>
-<p class="small">Official Android screenshots will be added once they’re captured from a real app build. See the <a href="/android.html">Android overview</a> for more.</p>
+<!-- SCREENSHOTS: add genuine Android captures here. See docs/ANDROID-SCREENSHOTS.md for the exact markup. -->
 </div>
 </section>
 
 <section class="section dark">
-<div class="wrap story">
+<div class="wrap">
 <h2>Questions?</h2>
-<p>Email <a href="mailto:support@85blends.app?subject=85Blends%20Android%20Beta%20Feedback">support@85blends.app</a> or message <a href="https://www.instagram.com/85blendsapp/" target="_blank" rel="noopener noreferrer">@85blendsapp</a>. See our <a href="/privacy.html">Privacy Policy</a>.</p>
+<p>Email <a href="mailto:support@85blends.app">support@85blends.app</a> or message <a href="https://www.instagram.com/85blendsapp/" target="_blank" rel="noopener noreferrer">@85blendsapp</a>.</p>
+<p><a href="/support.html">Support</a> · <a href="/privacy.html">Privacy Policy</a> · <a href="/android.html">Android overview</a></p>
 </div>
 </section>
 </main>

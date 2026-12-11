@@ -1,13 +1,15 @@
 # Android beta launch-day checklist
 
-`/beta` ships **CLOSED**. The only setting is `<body data-beta="closed">` in `beta.html`.
+`/beta` and `android.html` ship **CLOSED**. Never edit states by hand; use the script.
 
-1. Confirm the 90-day (or approved) complimentary Pro window is verified in the app/Play setup. Add the exact duration to the page copy only after approval.
-2. Verify the Play opt-in URL loads for a tester account in the Google Group: https://play.google.com/apps/testing/com.eightyfiveblends.android
-3. Confirm the Google Group is open to join and that its welcome message is correct.
-4. Change `data-beta="closed"` to `data-beta="open"` in `beta.html`; commit and merge to `main` (GitHub Pages deploys).
-5. Open https://85blends.app/beta on a real Android phone in Chrome and in Instagram's in-app browser; click both buttons.
-6. Post the Instagram Story/announcement and update the bio link to https://85blends.app/beta.
-7. Optional: replace the "screenshots will be added" note with genuine Android screenshots.
+1. Confirm the approved complimentary Pro window is verified in app/Play. Only then add the exact duration to the copy (tests currently forbid any duration).
+2. Verify the Play opt-in URL loads for a tester account: https://play.google.com/apps/testing/com.eightyfiveblends.android
+3. Confirm the Google Group (https://groups.google.com/g/85blends-android-beta) is joinable and its welcome message is correct; confirm Play Console tester list is that group.
+4. (Optional) Add genuine screenshots per `docs/ANDROID-SCREENSHOTS.md`.
+5. On a branch: `python3 scripts/set-beta-state.py open --confirm-open` (refuses unless both URLs are exactly the approved ones).
+6. Update tests for the committed state only if the default is intentionally changed; otherwise run `python3 tests/check-site.py` and `git diff --check`.
+7. Merge to `main`; wait for GitHub Pages to deploy.
+8. Verify live: https://85blends.app/beta and /beta.html load; reload works; both buttons open correctly on an Android phone in Chrome and inside Instagram.
+9. Post the Story/announcement; set the bio link to https://85blends.app/beta.
 
-To close again, set the value back to `closed`.
+Roll back: `python3 scripts/set-beta-state.py closed`, merge.
