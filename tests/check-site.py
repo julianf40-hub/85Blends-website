@@ -68,7 +68,7 @@ assert legal_text(before)==legal_text(after),("terms.html","legal text changed")
 privacy=(BASE/"privacy.html").read_text()
 deletion=(BASE/"data-deletion.html").read_text()
 support=(BASE/"support.html").read_text()
-for required in ('Last updated: December 13, 2026', 'id="policy-13"', 'Supabase', 'Android', 'iCloud', '/data-deletion.html', 'RevenueCat', 'even if you never buy anything', 'Refer &amp; Earn', 'Purchase records ID', 'Starting with Android version 0.1.2', 'id="policy-beta-waitlist"', 'We do not sell your information or use it for marketing', 'within 30 days', 'within 7 days', 'does not store your typed search history'):
+for required in ('Last updated: December 14, 2026', 'id="policy-13"', 'Supabase', 'Android', 'iCloud', '/data-deletion.html', 'RevenueCat', 'even if you never buy anything', 'Refer &amp; Earn', 'Purchase records ID', 'Starting with Android version 0.1.2', 'id="policy-beta-waitlist"', 'We do not sell your information or use it for marketing', 'within 30 days', 'within 7 days', 'does not store your typed search history', 'iOS 2.4.1 and later', 'Earlier iOS versions', 'up to about 7 days', 'kept for one day', 'iOS usage events', 'rounded to about 110 metres', 'tester Google Group'):
     assert required in privacy, ("privacy disclosure missing", required)
 for required in ("Request data deletion", "85Blends Data Deletion Request", "support@85blends.app", "Android", "iPhone", "no universal automatic 90-day", 'id="request"', 'id="scope"', 'id="purchases"', 'Android starting with version 0.1.2', 'Purchase records ID', 'even if you never make a purchase', 'does <strong>not</strong> cancel an active subscription'):
     assert required in deletion, ("data-deletion page missing", required)
@@ -82,6 +82,7 @@ for file in ("index.html","features.html","about.html","whats-new.html"):
     source=(BASE/file).read_text()
     assert "Price Alerts are planned" not in source, (file,"stale Price Alerts promise")
     assert "public App Store version is currently 2.3.2" not in source, (file,"stale release claim")
+    assert "Ad-free experience" not in source and "ad-free experience" not in source, (file,"ad-free claim: use \"No Google ads on iOS\"")
     assert "/android.html" in source, (file,"missing Android entry")
 sitemap=(BASE/"sitemap.xml").read_text()
 assert "https://85blends.app/android.html" in sitemap, "Android page missing from sitemap"
