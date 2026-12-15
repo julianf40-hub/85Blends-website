@@ -38,3 +38,5 @@
 .beta-same,.iab-tip{margin-top:10px;padding:10px 14px}
 }
 @media(max-width:700px){.beta-steps.section{padding-block:28px 40px}}
+.beta-elig{margin:14px auto 0;font-size:15px;font-weight:700;line-height:1.4}
+.steps-title{margin:0 0 22px}

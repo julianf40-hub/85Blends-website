@@ -110,11 +110,13 @@ EXPECT=os.environ.get("BETA_EXPECT_STATE","closed")  # an authorized OPEN deploy
 assert EXPECT in ("open","closed")
 assert sb.current_state(beta)==EXPECT and sb.current_state(android)==EXPECT, f"committed state must be {EXPECT.upper()} (default CLOSED)"
 assert not sb.check_state(beta,EXPECT) and not sb.check_state(android,EXPECT),"on-disk state inconsistent"
+assert sb.current_state(home)==EXPECT and sb.current_state(support)==EXPECT, f"homepage and support state must also be {EXPECT.upper()}"
+assert not sb.check_state(home,EXPECT) and not sb.check_state(support,EXPECT),"homepage/support on-disk state inconsistent"
 if EXPECT=="open": assert not sb.check_open_urls(beta),"OPEN requires exact approved enrollment URLs"
 # Both states are always validated from normalized renders, so OPEN deployment loses no checks.
 beta_disk,android_disk=beta,android
 beta=sb.apply_state(beta_disk,"closed"); android=sb.apply_state(android_disk,"closed")
-VOID={"br","img","meta","link","input","hr"}
+VOID={"br","img","meta","link","input","hr","source","wbr"}
 class Visible(HTMLParser):
     """Collects hrefs and text that are not inside a [hidden] element/noscript."""
     def __init__(self): super().__init__(); self.stack=[]; self.hrefs=[]; self.text=[]; self.h1=0
@@ -162,3 +164,55 @@ assert "Join our closed beta through the enrollment page." not in " ".join(" ".j
 for ref in re.findall(r'src="([^"]+)"',beta+android):
     assert not re.search(r'(calculator|stations|pump|garage|fuel-log|reminders)-(screen|hero)',ref),("iOS imagery on Android page",ref)
 print(f"PASS: /beta and Android page validated in CLOSED and OPEN states (committed: {EXPECT.upper()}); closed exposes no enrollment links.")
+# ---- Site-wide Android enrollment consistency: stale claims in visible text, metadata and JSON-LD, in OPEN and CLOSED states ----
+STALE=(r"sign-?ups are still closed", r"closed beta (?:is )?planned", r"planned before launch", r"working toward an android closed beta",
+       r"\bnot (?:yet )?on google play\b", r"when google play closed testing opens", r"\bdm us\b", r"undergoing private device testing",
+       r"complimentary pro through", r"beta plans", r"launch and beta information")
+ENROLL_ALL=(sb.FORM_URL,sb.GROUP_URL,sb.PLAY_URL)
+def renders(name):
+    disk=(BASE/name).read_text()
+    if name not in sb.FILES: return (("published",disk),)
+    return (("open",sb.apply_state(disk,"open")),("closed",sb.apply_state(disk,"closed")))
+for name in pages:
+    for state,html in renders(name):
+        flat=" ".join(html.replace("’","'").lower().split())
+        for pattern in STALE:
+            assert re.search(pattern,flat) is None,(name,state,"stale Android enrollment claim",pattern)
+        if name!="beta.html":
+            assert not any(u in html for u in ENROLL_ALL) and "docs.google.com/forms" not in html,(name,"enrollment links belong on /beta only")
+def flat_text(v): return " ".join(" ".join(v.text).split())
+beta_disk6=(BASE/"beta.html").read_text()
+bo=visible(sb.apply_state(beta_disk6,"open")); bc=visible(sb.apply_state(beta_disk6,"closed"))
+for u in ENROLL_ALL:
+    assert bo.hrefs.count(u)==1,("OPEN /beta must show exactly one link to",u)
+    assert u not in bc.hrefs,("CLOSED /beta must not show",u)
+assert not any("docs.google.com/forms" in h for h in bc.hrefs),"CLOSED /beta shows a Form link"
+for needle in ("Already received your invitation?","Complimentary Pro until January 31, 2027","no payment, no subscription","United States only · Android 10 or newer","at least 14 consecutive days","voluntary","Open in Chrome","How we handle waitlist answers"):
+    assert needle in flat_text(bo),("open /beta copy",needle)
+assert "Already received your invitation?" not in flat_text(bc)
+for name,open_needle,closed_needle in (("index.html","The Wave 1 waitlist is open","Beta sign-ups are currently closed."),("support.html","Yes, by invitation.","Not right now.")):
+    disk=(BASE/name).read_text()
+    vo6=visible(sb.apply_state(disk,"open")); vc6=visible(sb.apply_state(disk,"closed"))
+    o=flat_text(vo6); c=flat_text(vc6)
+    assert open_needle in o and open_needle not in c,(name,"open copy",open_needle)
+    assert closed_needle in c and closed_needle not in o,(name,"closed copy",closed_needle)
+    assert "/beta" in vo6.hrefs,(name,"OPEN needs a direct /beta link")
+    assert "waitlist is open" not in c.lower() and "join the waitlist" not in c.lower(),(name,"CLOSED state still invites sign-ups")
+assert "same Google account" in flat_text(visible(sb.apply_state(support,"open"))),"support OPEN must explain the same-account rule"
+class Gold(Visible):
+    """Visible links styled as the primary (gold) action, in page order."""
+    def __init__(self): super().__init__(); self.gold=[]
+    def handle_starttag(self,tag,attrs):
+        super().handle_starttag(tag,attrs)
+        a=dict(attrs)
+        if tag=="a" and "gold" in (a.get("class") or "").split() and not any(self.stack): self.gold.append(a.get("href"))
+def gold(html):
+    g=Gold(); g.feed(html); return g.gold
+android_disk6=(BASE/"android.html").read_text()
+go=gold(sb.apply_state(android_disk6,"open")); gc=gold(sb.apply_state(android_disk6,"closed"))
+assert go and go[0]=="/beta",("OPEN Android overview: Join the waitlist must be the primary gold action",go)
+assert gc and gc[0]=="https://www.instagram.com/85blendsapp/",("CLOSED Android overview: Follow Android updates stays primary",gc)
+ao6=flat_text(visible(sb.apply_state(android_disk6,"open"))); ac6=flat_text(visible(sb.apply_state(android_disk6,"closed")))
+assert "Join the waitlist →" in ao6 and "Follow Android updates" in ao6 and "United States only · Android 10 or newer" in ao6
+assert "Join the waitlist" not in ac6 and "United States only" not in ac6
+print("PASS: site-wide Android enrollment consistency: no stale claims in pages, metadata or JSON-LD (OPEN and CLOSED); Form, Group and Play links only on /beta, exactly one each when OPEN and none when CLOSED; homepage, support and Android overview validated in both states.")

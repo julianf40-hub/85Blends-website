@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Switch the Android beta enrollment state for beta.html and android.html.
+"""Switch the Android beta enrollment state for beta.html, android.html, index.html and support.html.
 
   python3 scripts/set-beta-state.py closed
   python3 scripts/set-beta-state.py open --confirm-open
@@ -13,7 +13,8 @@ import re, sys
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parents[1]
-FILES = ("beta.html", "android.html")
+FILES = ("beta.html", "android.html", "index.html", "support.html")
+FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSeOms9RxIt9rcM4zTHnVh5uGf1qxz3UK9eunAtO_0C7RnkKkQ/viewform"
 GROUP_URL = "https://groups.google.com/g/85blends-android-beta"
 PLAY_URL = "https://play.google.com/apps/testing/com.eightyfiveblends.android"
 TAG = re.compile(r'<[a-zA-Z][^<>]*\bdata-state="(open|closed)"[^<>]*>')
@@ -44,7 +45,7 @@ def check_state(html, state):
 
 def check_open_urls(html):
     problems = []
-    for url in (GROUP_URL, PLAY_URL):
+    for url in (FORM_URL, GROUP_URL, PLAY_URL):
         if f'href="{url}"' not in html:
             problems.append(f"missing enrollment URL {url}")
     return problems
