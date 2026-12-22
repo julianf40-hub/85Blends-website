@@ -17,3 +17,78 @@ test('partial blend MPG penalty scales with high-fuel proportion',()=>{const r=c
 test('cost comparison rejects invalid MPG, losses, prices and unreachable target',()=>{for(const bad of [{mpg:0},{loss:100},{loss:-1},{highPrice:-1},{gasPrice:NaN},{highE:70}])assert.equal(cost({...costBase,...bad}).ok,false);});
 test('zero fuel prices are valid and finite',()=>{const r=cost({...costBase,highPrice:0,gasPrice:0});assert.equal(r.ok,true);near(r.blendPer100,0);near(r.gasPer100,0);});
 
+
+test('range rounds inward at the upper and lower boundaries', () => {
+  const top = blend({...base, tank:14.5, current:3, highE:73});
+  assert.equal(top.ok, false);
+  assert.equal(top.range, 'E10.0–E59.9');
+  assert.ok(top.message.includes(top.range));
+  const bottom = blend({...base, tank:18.5, current:2, currentE:75, target:17});
+  assert.equal(bottom.ok, false);
+  assert.equal(bottom.range, 'E17.1–E70.5');
+  assert.ok(bottom.message.includes(bottom.range));
+});
+
+test('very narrow ranges expand precision and full tanks have only one outcome', () => {
+  const narrow = blend({...base, current:18.499});
+  assert.equal(narrow.ok, false);
+  assert.equal(narrow.range, 'E10.000–E10.003');
+  const full = blend({...base, current:18.5, currentE:65.12});
+  assert.equal(full.range, 'E65.12');
+  assert.match(full.message, /full at E65.12/);
+});
+
+test('pump amounts reconcile and expected ethanol reflects the displayed quantities', () => {
+  const r = blend({...base, tank:10, current:0, highE:74, target:30});
+  near(r.high, 3.125);
+  near(r.gas, 6.875);
+  assert.deepEqual(r.display, {high:'3.13', gas:'6.87', volume:'10.00', ethanol:'30.0'});
+  const third = blend({...base, current:2.111});
+  near(Number(third.display.high)+Number(third.display.gas), 16.389);
+  const tiny = blend({...base, tank:1, current:0, highE:74, target:30});
+  assert.equal(tiny.display.ethanol, '29.8');
+});
+
+test('all seven presets reconcile across pump concentrations and tank sizes', () => {
+  let valid = 0, rejected = 0;
+  for (let tank = 10; tank <= 30; tank += 0.5) {
+    for (const current of [0,1,2,3,5,9]) {
+      for (let highE = 51; highE <= 83; highE++) {
+        for (const target of [20,30,40,50,60,70,85]) {
+          const r = blend({...base, tank, current, highE, target});
+          const [low, high] = r.range.split('–').map(x => Number(x.slice(1)));
+          assert.equal(target >= low && target <= high, r.ok);
+          if (!r.ok) { rejected++; continue; }
+          valid++;
+          near(Number(r.display.high) + Number(r.display.gas), tank - current);
+          near(r.high * highE + (r.gas + current) * 10, tank * target);
+        }
+      }
+    }
+  }
+  assert.equal(valid, 33621);
+  assert.equal(rejected, 23205);
+});
+
+test('invalid entries identify the field and explain how to correct it', () => {
+  for (const [change,field] of [
+    [{tank:0},'tank'], [{current:19},'current'], [{current:0.0001},'current'],
+    [{highE:10},'highE'], [{gasE:110},'gasE'], [{target:85},'target']
+  ]) {
+    const r = blend({...base,...change});
+    assert.equal(r.ok,false);
+    assert.equal(r.field,field);
+    assert.ok(r.message);
+  }
+  assert.equal(cost({...costBase, measuredMpg:-1}).field,'measured');
+  assert.equal(cost({...costBase, highPrice:1e308}).ok,false);
+});
+
+test('measured blend MPG takes precedence over the estimated loss', () => {
+  const r = cost({...costBase, measuredMpg:20, loss:NaN});
+  assert.equal(r.measured,true);
+  near(r.blendMpg,20);
+  near(r.blendPer100,2.89 * 100 / 20);
+  near(r.miles,370);
+  assert.equal(cost({...costBase, measuredMpg:0}).ok,false);
+});

@@ -1,28 +1,23 @@
-# Genuine Android screenshots for /beta
+# Android screenshot gallery
 
-Only real captures from an 85Blends Android build may be used. Never reuse iOS imagery or generate UI.
-The Alpha 4.4 captures (Ally: `Documents\Codex\2026-12-10\a44-phase6b-note9`) were not reachable from the cloud session.
+The Android overview and beta pages use the same three genuine Android test captures from November 2026. The examples show demo data and may differ from the latest beta. They illustrate features without claiming that the captures all came from one build.
 
-## Please supply (3 portrait PNG/JPG files, device-native resolution)
-1. `android-calculator.png` — Calculator with a sample blend result.
-2. `android-stations.png` — Pro Stations list or map.
-3. `android-garage.png` — Garage **or** Fuel Log (say which).
+| Source capture | In assets/ | Displayed content | Encoded size |
+| --- | --- | --- | --- |
+| `01-calculator-build25-11d636a.png` | `android-calculator.webp` | E30 selected for a quarter-full 16-gallon demo tank | 600 × 1334 |
+| `03-stations-phoenix-25mi.png` | `android-stations.webp` | Phoenix station map at 25 miles | 600 × 1067 |
+| `04-fuel-log-demo.png` | `android-fuel-log.webp` | Sample 12-gallon fill-up | 600 × 1067 |
 
-## Sanitize before sending
-- Stations: use a manual city-level search (or a well-known public landmark). No "my location" dot, home/work addresses or street-level map near you.
-- Garage/Fuel Log: synthetic vehicle (e.g. "Sample Truck"); no VIN, plate, odometer you want private, or real fill-up history.
-- No account email, device name/serial, notification-bar content, tokens or debug overlays. Hide or crop the status bar if it shows anything personal.
+## Replacing a capture
 
-## Publishing steps (we do these after you supply the files)
-1. Convert to optimized WebP into `assets/android-calculator.webp`, `android-stations.webp`, `android-garage.webp` (~520px wide, with alt text describing the screen).
-2. Replace the `<!-- SCREENSHOTS ... -->` comment in `beta.html` ("What you'll test") with:
+1. Use an unmodified screenshot of an 85Blends Android build. Keep iOS captures, mockups and debug overlays out of this gallery.
+2. For stations, search manually for a city or public landmark. Exclude precise location markers and personal addresses. Preserve map attribution.
+3. For Garage and Fuel Log, use demo vehicles and fill-ups. Check the entire screen for account details, identifiers, notifications and private vehicle information.
+4. Export a metadata-free WebP, keeping the original aspect ratio. Run this command from the site root, substituting the new filename and destination as appropriate.
 
-```html
-<ul class="shot-grid">
-<li><figure><img src="/assets/android-calculator.webp" alt="85Blends Android calculator showing a blend result" width="520" height="1080" loading="lazy"><figcaption>Calculator</figcaption></figure></li>
-<li><figure><img src="/assets/android-stations.webp" alt="85Blends Android Pro Stations list" width="520" height="1080" loading="lazy"><figcaption>Pro Stations</figcaption></figure></li>
-<li><figure><img src="/assets/android-garage.webp" alt="85Blends Android Garage" width="520" height="1080" loading="lazy"><figcaption>Garage</figcaption></figure></li>
-</ul>
-```
-Layout CSS (`.shot-grid`) is already in `assets/beta.css`: 3 columns on desktop, swipeable row on phones.
-The site check fails if an Android page references a missing image or an iOS asset.
+   ```sh
+   convert input.png -resize 600x -strip -define webp:method=6 -quality 90 assets/android-calculator.webp
+   ```
+
+5. Update the image dimensions, descriptions, captions and full-size links in both `android.html` and `beta.html`. If the aspect ratio changes, adjust the column proportions in `assets/shots.css` to keep the heights aligned.
+6. Run `BETA_EXPECT_STATE=open python3 -B tests/check-site.py` for the current waitlist or use `BETA_EXPECT_STATE=closed` when paused. Check the three columns on desktop, the horizontal scrolling gallery on mobile and the full-size image links using keyboard navigation.

@@ -1,0 +1,367 @@
+/* Shared controls for the full-tank planner and the 100-mile cost comparison. */
+.blend-page {
+  background: linear-gradient(180deg, #eef4fb, #f8fafd 530px);
+}
+.blend-planner {
+  padding-block: clamp(1.6rem, 4vw, 3.5rem) clamp(2rem, 5vw, 4rem);
+}
+.tool-heading {
+  max-width: 48rem;
+  margin-bottom: clamp(1.25rem, 3vw, 2rem);
+}
+.tool-heading .eyebrow {
+  margin-bottom: .38rem;
+}
+.tool-heading h1 {
+  color: var(--navy);
+  font-size: clamp(2.4rem, 5.3vw, 4.2rem);
+  line-height: 1.05;
+  margin-bottom: .5rem;
+}
+.tool-heading h2 {
+  margin-bottom: .75rem;
+}
+.tool-heading p, .tool-followup p {
+  margin: 0;
+  line-height: 1.5;
+}
+.blend-planner .calculator-form, .driving-cost .cost-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: clamp(1.25rem, 3vw, 2.25rem);
+  align-items: start;
+}
+.tool-inputs, .tool-result {
+  --inset: clamp(1.25rem, 2.45vw, 2rem);
+  min-width: 0;
+  padding: var(--inset);
+  border-radius: 1.25rem;
+}
+.tool-inputs {
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 36px rgba(24, 39, 66, .045);
+}
+.tool-inputs .tool-sample {
+  color: #64410d;
+  padding: .6rem .85rem;
+  font-size: .9rem;
+  line-height: 1.5;
+  font-weight: 700;
+  background: #fff5d9;
+  border-radius: .5rem;
+  margin: 0 0 1.25rem;
+}
+.tool-inputs fieldset + fieldset {
+  margin-top: 1.4rem;
+}
+.tool-inputs legend {
+  color: var(--navy);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -.025em;
+  padding: 0;
+  margin: 0 0 .35rem;
+}
+.tool-inputs .tool-hint, .tool-result .tool-hint {
+  font-size: .9rem;
+  line-height: 1.5;
+  margin: 0 0 .75rem;
+}
+.tool-inputs .field-grid, .driving-cost .cost-form .field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .9rem;
+}
+.tool-inputs .tank-fields {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.tool-field {
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  min-width: 0;
+  align-self: stretch;
+}
+@supports (grid-template-rows: subgrid) {
+  .field-grid > .tool-field {
+    grid-template-rows: subgrid;
+    grid-row: span 3;
+    row-gap: 0;
+  }
+  .tool-field label { grid-row: 1 }
+  .tool-field input { grid-row: 2 }
+  .tool-error { grid-row: 3 }
+}
+.tool-field label {
+  color: #33435c;
+  font-size: .9rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.tool-field input, .tool-inputs .presets button:not([aria-pressed="true"]) {
+  border: 1px solid #708197;
+  background: white;
+}
+.tool-field input {
+  margin: .35rem 0 0;
+  min-height: 3rem;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: .6rem .7rem;
+  font-variant-numeric: tabular-nums;
+  scroll-margin-block: 5rem;
+}
+.tool-field input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+  font-weight: 400;
+}
+.tool-field input:disabled {
+  color: #59687e;
+  background: var(--wash);
+  border-color: #c0cad8;
+}
+.tool-field input:focus {
+  border-color: var(--blue);
+}
+.tool-field input[aria-invalid="true"] {
+  border-color: #a42a1e;
+  box-shadow: 0 0 0 1px #a42a1e;
+}
+.tool-error {
+  display: block;
+  color: #992219;
+  font-size: .9rem;
+  line-height: 1.4;
+  margin-top: .4rem;
+}
+.tool-inputs .presets {
+  margin-block: .8rem;
+}
+.tool-inputs .presets button {
+  min-width: 0;
+  min-height: 2.75rem;
+  font-size: .875rem;
+}
+.tool-inputs .presets button:not([aria-pressed="true"]):hover {
+  background: #eef5ff;
+  border-color: var(--blue);
+}
+.target-control {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: .9rem;
+  align-items: center;
+}
+.target-control #reachable {
+  margin: 0;
+  color: var(--blue);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.tool-inputs .calc-actions {
+  margin-top: 1.5rem;
+}
+.tool-inputs .calc-actions .button {
+  font-size: .96rem;
+  flex: none;
+  padding-inline: 1rem;
+  white-space: normal;
+}
+.tool-inputs .calc-actions .button:first-child {
+  flex: 1 1 auto;
+}
+.tool-inputs .calc-actions .secondary {
+  color: var(--blue);
+  border-color: #8797ad;
+}
+.tool-result {
+  color: white;
+  background: linear-gradient(148deg, #1a2b45, var(--navy) 66%);
+  border: 0;
+  margin: 0;
+  scroll-margin-block: 1.5rem;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.tool-result:focus-visible {
+  outline-color: var(--blue);
+}
+.tool-result a:focus-visible {
+  outline-color: #ffdc73;
+}
+.tool-result .eyebrow {
+  color: #ffc340;
+  margin-bottom: .5rem;
+}
+.tool-result h2, .tool-result h3 {
+  color: white;
+  font-size: clamp(1.6rem, 2.4vw, 2rem);
+  line-height: 1.2;
+  margin: 0 0 1rem;
+  letter-spacing: -.025em;
+}
+.tool-result p, .tool-result .tool-hint {
+  color: #d2deed;
+  font-size: .94rem;
+  line-height: 1.55;
+}
+.tool-result .button {
+  margin-top: 1.2rem;
+  width: 100%;
+  white-space: normal;
+  text-align: center;
+}
+.tool-result .tool-hint {
+  margin: .75rem 0 0;
+  font-size: .875rem;
+}
+.tool-result.error {
+  background: #332815;
+  border: 1px solid #9d6825;
+}
+.tool-result.error p {
+  color: #ffefdb;
+}
+.mix-bar {
+  height: .5rem;
+  display: flex;
+  border-radius: .5rem;
+  overflow: hidden;
+  background: #73aaff;
+  margin: .25rem 0 .6rem;
+}
+.mix-bar span {
+  background: var(--gold);
+}
+.fuel-row {
+  display: flex;
+  align-items: center;
+  gap: .6rem 1rem;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  line-height: 1.3;
+  border-bottom: 1px solid #344460;
+  padding-block: 1rem;
+}
+.fuel-row span, .tool-result .cost-metrics span, .mix-totals span {
+  color: #d2deed;
+  font-size: .94rem;
+}
+.fuel-row span::before {
+  content: "";
+  display: inline-block;
+  width: .58rem;
+  height: .58rem;
+  border-radius: 50%;
+  background: #73aaff;
+  margin-right: .55rem;
+}
+.fuel-row #added-high::before {
+  background: var(--gold);
+}
+.fuel-row strong, .mix-totals strong, .tool-result .cost-metrics strong {
+  display: block;
+  color: white;
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  line-height: 1.2;
+  letter-spacing: -.03em;
+}
+.mix-totals, .tool-result .cost-metrics {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem 1.25rem;
+  flex-wrap: wrap;
+  margin-top: 1.25rem;
+}
+.mix-totals strong {
+  margin-top: .3rem;
+  font-size: 1.3rem;
+}
+.tool-followup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 2.5rem;
+  border-top: 1px solid var(--line);
+}
+.tool-followup h2 {
+  font-size: 1.6rem;
+  margin-bottom: .5rem;
+}
+.tool-followup > div:first-child { max-width: 35rem }
+.tool-followup .actions { margin: 0 }
+.tool-inputs #measured-hint, .tool-inputs #loss-hint {
+  margin-top: .65rem;
+  margin-bottom: 0;
+}
+.driving-cost #cost-options {
+  margin-top: 1.15rem;
+  border-block: 1px solid var(--line);
+  border-radius: 0;
+  padding: .84rem 0;
+}
+.driving-cost #cost-options summary {
+  padding: 0;
+  min-height: auto;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--blue);
+  cursor: pointer;
+}
+#cost-options .tool-field:last-child { grid-column: 1 / -1 }
+.tool-result #cost-basis { margin: 0 }
+.tool-result .cost-metrics strong {
+  font-size: clamp(1.5rem, 3vw, 2.3rem);
+  margin-top: .4rem;
+}
+.tool-result .cost-outcome {
+  border-top: 1px solid #405071;
+  margin: 1.3rem 0 .6rem;
+  padding-top: 1rem;
+  font-size: 1.08rem;
+  color: #ffcb62;
+}
+.driving-cost .cost-context {
+  margin: 1.5rem 0 0;
+}
+@media (max-width: 800px) {
+  .blend-planner .calculator-form, .driving-cost .cost-form {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+  .tool-inputs, .tool-result { --inset: 1.5rem }
+}
+@media (max-width: 560px) {
+  .tool-inputs, .tool-result {
+    --inset: 1.1rem;
+    border-radius: 1rem;
+  }
+  .tool-inputs .tank-fields { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .tool-inputs .tank-fields > .tool-field:last-child { grid-column: 1 / -1 }
+  .tool-inputs .presets { grid-template-columns: repeat(4, minmax(0, 1fr)) }
+  .tool-inputs .field-grid, .driving-cost .cost-form .field-grid { gap: .75rem }
+  .tool-inputs .calc-actions .button { padding-inline: .65rem }
+  .tool-followup { padding-block: 2rem }
+  .tool-result .cost-metrics strong { font-size: 1.65rem }
+}
+@media (max-width: 389px) {
+  .tool-inputs .calc-actions .button { width: 100% }
+  .mix-totals { flex-direction: column; align-items: stretch }
+  .mix-totals > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .5rem;
+  }
+  .mix-totals strong { margin: 0 }
+  .fuel-row strong { font-size: 1.25rem }
+  .tool-field input { padding-inline: .45rem }
+  .tool-field input::placeholder { font-size: .875rem }
+}
